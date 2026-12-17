@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+mcp-server/build/
+
+# Data and models (kept in Google Drive, not in git)
+snap_clips/
+snap_preds/
+*.npy
+*.npz
+*.joblib
+*.mp4
+*.wav
+
+# Notebook checkpoints and OS files
+.ipynb_checkpoints/
+.DS_Store

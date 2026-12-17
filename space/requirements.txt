@@ -1,0 +1,4 @@
+# CPU-only PyTorch keeps the Space small and fast to build.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+neurohook[content,app] @ git+https://github.com/emeelkaa/neurohook.git
