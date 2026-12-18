@@ -18,9 +18,7 @@ On 200 Snapchat Spotlight videos, **TRIBE v2's predicted brain response adds sig
 predictive signal beyond content features**, while the simple "global brain signal" does not
 reach significance.
 
-<p align="center">
-  <img src="docs/results.png" alt="Cross-validated prediction of ECR for each model" width="600">
-</p>
+<img src="docs/results.png" alt="Cross-validated prediction of ECR for each model" width="600">
 
 | Model | Features | Spearman ρ with ECR |
 |---|---|---|
