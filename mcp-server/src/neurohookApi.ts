@@ -12,7 +12,7 @@ import type { HookResult } from "./types.js";
 export async function scoreVideo(apiUrl: string, videoPath: string): Promise<HookResult> {
   const client = await Client.connect(apiUrl);
   const response = await client.predict("/predict", {
-    video_path: { video: handle_file(videoPath) },
+    video_path: handle_file(videoPath),
   });
   const [result] = response.data as [unknown];
   return parseHookResult(result);
