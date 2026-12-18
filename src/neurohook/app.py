@@ -12,8 +12,8 @@ DESCRIPTIONS = {
         "Predicted brain response (TRIBE v2) + content features → hook score and weakest seconds."
     ),
     CONTENT_ONLY_MODE: (
-        "CPU mode: content features only (CLIP, motion, loudness), no brain model. "
-        "Slightly less accurate than the full GPU version."
+        "Content-only mode: CLIP, motion and loudness features, no brain model. "
+        "Slightly less accurate than full mode."
     ),
 }
 

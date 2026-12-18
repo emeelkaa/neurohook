@@ -15,7 +15,7 @@
   "dependencies": {
     "@gradio/client": "^2.9.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

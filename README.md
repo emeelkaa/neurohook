@@ -30,10 +30,11 @@ reach significance.
 
 *Mean ± SD over 20 repeats of 5-fold cross-validation with identical splits for every model.*
 
-- **Brain features add signal beyond content:** adding them improves ρ by **+0.068**. When each
-  video is given another video's brain features, the "gain" is −0.091 ± 0.044 (best of 30
-  shuffles: +0.046). The real gain beats all 30 shuffles: **permutation p = 0.032**, the smallest
-  value possible with 30 shuffles.
+- **Brain features add signal beyond content:** ρ rises from 0.327 to 0.387 (+0.06), and the
+  brain features helped in 19 of the 20 repeats. In a permutation test (5 repeats per run), the
+  real gain is +0.068; when each video is given another video's brain features instead, the
+  "gain" is −0.091 ± 0.044 (best of 30 shuffles: +0.046). The real gain beats all 30 shuffles:
+  **permutation p = 0.032**, the smallest value possible with 30 shuffles.
 - **The global brain signal alone is weak:** ρ = 0.12 (p = 0.09) for the whole clip and
   ρ = 0.13 (p = 0.06) for the first 5 s. Controlling for video length barely changes this
   (ρ = 0.11 and 0.12), so it is not just a length effect.

@@ -30,8 +30,9 @@ server.registerTool(
   {
     title: "Score a video's hook",
     description:
-      "Predicts how well a short video hooks viewers (its first 10 seconds), using Meta's " +
-      "TRIBE v2 brain-response model plus content features. Returns an overall hook score, " +
+      "Predicts how well a short video hooks viewers (its first 10 seconds) from its content " +
+      "and, in full mode, Meta's TRIBE v2 brain-response model. The report states which " +
+      "mode was used. Returns an overall hook score, " + +
       "a per-second engagement curve and the weakest seconds. After scoring, suggest concrete " +
       "edits for the weakest seconds (a cut, on-screen text, a sound change, a stronger visual).",
     inputSchema: {

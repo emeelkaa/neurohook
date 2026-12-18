@@ -49,7 +49,7 @@ class BrainEncoder:
         import torch
 
         skip_transcription(video_path)
-        # half precision is ~3x faster on a T4 and does not change the result
+        # half precision is ~3x faster on a T4; all reported results were computed this way
         with torch.autocast("cuda", dtype=torch.float16, enabled=torch.cuda.is_available()):
             events = self._model.get_events_dataframe(video_path=str(video_path))
             response, _ = self._model.predict(events=events)

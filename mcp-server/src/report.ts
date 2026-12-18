@@ -5,7 +5,7 @@ const BAR_WIDTH = 20;
 /** How each mode is described to the agent. */
 const MODE_LABELS: Record<ScoringMode, string> = {
   full: "full (content + predicted brain response)",
-  content_only: "content-only (CPU fallback, no brain model, slightly less accurate)",
+  content_only: "content-only (no brain model, slightly less accurate)",
 };
 
 /** A text bar such as `████████░░░░`, scaled between min and max. */
