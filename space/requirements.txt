@@ -1,4 +1,6 @@
 # ZeroGPU needs PyTorch 2.8+ (CUDA build, the default on Linux).
 torch>=2.8
 spaces
+# Same version the model was trained with (Colab), so the saved model loads exactly.
+scikit-learn==1.6.1
 neurohook[content,app] @ git+https://github.com/emeelkaa/neurohook.git
