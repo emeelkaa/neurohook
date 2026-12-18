@@ -172,19 +172,26 @@ def loudness_features(audio_path: str | Path, hook_seconds: int = HOOK_SECONDS) 
 class ClipEncoder:
     """Extracts visual embeddings from sampled video frames using CLIP."""
 
-    def __init__(self, model_name: str = CLIP_MODEL, pretrained: str = CLIP_PRETRAINED) -> None:
+    def __init__(
+        self,
+        model_name: str = CLIP_MODEL,
+        pretrained: str = CLIP_PRETRAINED,
+        device: str = "cpu",
+    ) -> None:
         """Loads the CLIP model and its image preprocessing pipeline.
 
         Args:
             model_name: OpenCLIP model architecture.
             pretrained: Name of the pretrained weights to load.
+            device: Where to run CLIP, e.g. "cpu" or "cuda".
         """
         import open_clip
 
         self._model, _, self._preprocess = open_clip.create_model_and_transforms(
             model_name, pretrained=pretrained
         )
-        self._model.eval()
+        self._device = device
+        self._model.to(device).eval()
 
     def embed_frames(self, frames: Frames) -> np.ndarray:
         """Computes one L2-normalised CLIP embedding per frame.
@@ -206,7 +213,7 @@ class ClipEncoder:
             ]
         )
         with torch.no_grad():
-            embeddings = self._model.encode_image(batch).numpy()
+            embeddings = self._model.encode_image(batch.to(self._device)).cpu().numpy()
         return embeddings / np.linalg.norm(embeddings, axis=1, keepdims=True)
 
     def embed(self, frames: Frames) -> np.ndarray:
