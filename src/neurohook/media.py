@@ -20,7 +20,7 @@ def trim_and_resize(
         source: Path to the input video.
         destination: Path for the output .mp4 file.
         seconds: Number of seconds to keep from the beginning.
-        height: Output height in pixels (Width is scaled proportionally).
+        height: Output height in pixels (width is scaled proportionally).
 
     Returns:
         Path to the processed video.
@@ -62,7 +62,7 @@ def audio_path_for(video_path: str | Path) -> Path:
 def extract_audio(video_path: str | Path) -> Path:
     """Writes the video's soundtrack to ``<name>.wav``, like TRIBE does.
 
-    Used when TRIBE is not run (CPU mode). Silent videos produce no file, which
+    Used when TRIBE is not run (content-only mode). Silent videos produce no file, which
     :func:`neurohook.features.loudness_features` treats as silence.
 
     Args:

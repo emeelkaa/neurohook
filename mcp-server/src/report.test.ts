@@ -37,7 +37,7 @@ test("config is in demo mode without a URL", () => {
 test("report states the scoring mode", () => {
   assert.ok(formatReport(DEMO_RESULT, false).startsWith("Mode: full"));
   const cpu = { ...DEMO_RESULT, mode: "content_only" as const };
-  assert.ok(formatReport(cpu, false).includes("content-only (CPU fallback"));
+  assert.ok(formatReport(cpu, false).includes("content-only (no brain model"));
 });
 
 test("parseHookResult accepts valid results and rejects broken ones", () => {

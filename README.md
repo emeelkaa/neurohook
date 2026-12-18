@@ -8,7 +8,7 @@ attention. It then turns the result into a tool: a scoring API, a public demo an
 [MCP](https://modelcontextprotocol.io) server that lets an AI agent score a video and suggest edits
 for its weakest seconds.
 
-**[▶ Try it on Hugging Face](https://huggingface.co/spaces/emeelkaa/neurohook)** · no install, no GPU
+**[▶ Try it on Hugging Face](https://huggingface.co/spaces/emeelkaa/neurohook)** · no install, no GPU of your own
 
 ---
 
@@ -40,8 +40,9 @@ reach significance.
   (ρ = 0.11 and 0.12), so it is not just a length effect.
 
 **Target.** ECR (engagement continuation rate) is the share of viewers who keep watching past
-the first 5 seconds, which makes it a direct measure of a video's hook. In SnapUGC it is given as a
-percentile rank, so models are scored with rank correlation.
+the first 5 seconds, which makes it a direct measure of a video's hook. In the released labels it
+is spread uniformly between 0 and 1, like a percentile rank, so models are scored with rank
+correlation.
 
 ---
 
@@ -59,7 +60,7 @@ flowchart LR
 ```
 
 1. **Data.** 200 clips from [SnapUGC](https://github.com/dasongli1/SnapUGC_Engagement), sampled
-   evenly across five ECR levels, cut to their first 10 s at 480p.
+   roughly evenly across five ECR levels, cut to their first 10 s at 480p.
 2. **Brain features.** TRIBE v2 predicts the cortical response at 20,484 points for every second.
    Each clip is summarised as its average response during the first 5 s (the hook) and over the
    whole clip. Speech-to-text is skipped, so predictions use video and audio only.
@@ -81,7 +82,7 @@ flowchart LR
 |---|---|---|
 | Features | content + predicted brain response | content only |
 | Accuracy (ρ) | 0.39 | 0.33 |
-| Needs | a GPU (free Colab T4 works), ~1–2 min per video | nothing: runs on the Hugging Face Space |
+| Needs | a GPU (free Colab T4 works), ~1–2 min per video | nothing on your side: runs on the Hugging Face Space |
 | Where | [`notebooks/04_serve_api`](notebooks/04_serve_api.ipynb) | [the Space](https://huggingface.co/spaces/emeelkaa/neurohook) |
 
 Every result states its `mode`, so the two are never confused.

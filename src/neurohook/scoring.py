@@ -21,7 +21,7 @@ from neurohook.features import (
 from neurohook.media import audio_path_for, extract_audio, trim_and_resize
 
 FULL_MODE = "full"  # content + predicted brain response (needs a GPU)
-CONTENT_ONLY_MODE = "content_only"  # content features only (runs on CPU)
+CONTENT_ONLY_MODE = "content_only"  # content features only (no GPU required)
 DEFAULT_WORK_DIR = Path(tempfile.gettempdir()) / "neurohook"
 
 
@@ -34,8 +34,8 @@ class ModelBundle:
         brain_model: Brain-only model; used to score individual seconds.
         reference_scores: Out-of-fold predictions on the training videos, used
             to express a new score as a percentile.
-        content_model: Content-only model (CPU mode); input = [clip, simple].
-            None in bundles saved before the CPU mode existed.
+        content_model: Content-only model; input = [clip, simple].
+            None in bundles saved before content-only mode existed.
         content_reference_scores: Out-of-fold predictions of the content model.
     """
 
@@ -60,7 +60,7 @@ class HookResult:
     """Stores the scoring results for one video.
 
     Attributes:
-        mode: ``"full"`` (content + brain) or ``"content_only"`` (CPU mode).
+        mode: ``"full"`` (content + brain) or ``"content_only"`` (no brain model).
         hook_score: Predicted ECR (0 = worst hook, 1 = best).
         better_than_percent: Share of reference videos with a lower predicted score.
         per_second: Score for each second (relative guide). From the brain

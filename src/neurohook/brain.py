@@ -26,7 +26,7 @@ class BrainEncoder:
     """Wraps TRIBE v2 to predict brain responses from videos."""
 
     def __init__(self, cache_dir: str | Path = "/content/cache") -> None:
-        """Loads TRIBE v2 (~6 GB) and download its weights if not already cached.
+        """Loads TRIBE v2, downloading its weights (~6 GB) if not already cached.
 
         Args:
             cache_dir: Directory for cached model weights and intermediate
